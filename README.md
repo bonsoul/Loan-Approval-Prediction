@@ -1,44 +1,52 @@
-#  Loan Approval Prediction
+# Loan Approval Prediction
 
-> Logistic regression model predicting credit decisions with **92% accuracy** — built on segmentation, correlation analysis, and CIBIL scoring.
+[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](https://jupyter.org/)
+[![Scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 
----
+A data analysis project exploring the factors behind loan approval decisions using Python and logistic regression.
 
-## Analysis Pipeline & Findings
+## Overview
 
-**1. Applicant Segmentation**
-Applicants were profiled across four dimensions — income band (Low / Lower Middle / Upper Middle / High), number of dependents (Low / Moderate / High), education (Graduate / Not Graduate), and employment type (salaried / self-employed) — to surface structural differences in the applicant pool.
+The project analyzes **4,269 applicant records** to uncover patterns across income, assets, employment, education, dependents, and CIBIL score. It combines exploratory analysis, statistical testing, and a baseline machine-learning model.
 
-**2. Approval Rate Analysis**
+**Dataset snapshot**
 
-| Factor | Finding |
-|---|---|
-| Education | Graduates had a higher loan approval rate than non-graduates |
-| Employment | Salaried applicants were approved at a higher rate than the self-employed |
-| Dependents | Chi-square test confirmed a **significant relationship** between number of dependents and loan status (p < 0.05) |
-| CIBIL Score | Approval rates increased sharply with rating band — Excellent-rated applicants approved at the highest rate, Poor-rated at the lowest |
+- 2,656 approved applications
+- 1,613 rejected applications
+- No missing values
+- No duplicate records
 
-**3. Correlation Analysis**
+## Highlights
 
-| Test | Variables | Result |
-|---|---|---|
-| ANOVA | Income vs. all asset types | **Significant** — asset values and income are meaningfully related (p < 0.05) |
-| T-Test | Asset values (residential, commercial, luxury, bank) vs. loan status | All four asset types showed **statistically significant** differences between approved and rejected applicants |
-| T-Test | Income vs. loan amount | **Significant** relationship confirmed (p < 0.05) |
-| Pearson | CIBIL score vs. loan status | Strong positive correlation — higher CIBIL score strongly predicts approval |
-| Chi-Square | Self-employment vs. loan status | Significant association; self-employed applicants face lower approval odds |
+- CIBIL score strongly influences approval patterns
+- Asset values differ significantly between approved and rejected applicants
+- Income is associated with loan amount and asset values
+- Dependents, education, and employment show meaningful approval differences
+- Baseline model test accuracy: **91.1%**
 
-**4. Predictive Model**
+> This project is for educational analysis and is not intended for real-world lending decisions.
 
-Logistic regression trained on numeric features (CIBIL score, income, assets, loan amount, loan term, dependents) with 70/30 train-test split and standard scaling.
+## Tools
 
-| Set | Accuracy |
-|---|---|
-| Training | ~92% |
-| Test | ~92% |
+`Python` · `Pandas` · `NumPy` · `Scikit-learn` · `SciPy` · `Matplotlib` · `Seaborn` · `Jupyter`
 
----
+## Run Locally
 
-## Stack
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
 
-`Python` · `Pandas` · `Scikit-learn` · `Matplotlib` · `Seaborn`
+Open the notebook:
+
+```powershell
+jupyter notebook Script\loan_approval_analysis.ipynb
+```
+
+Or run the Python baseline:
+
+```powershell
+python Script\loan_approval_analysis.py
+```
